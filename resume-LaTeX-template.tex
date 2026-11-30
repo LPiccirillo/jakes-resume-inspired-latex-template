@@ -2,6 +2,8 @@
 % Inspired by Jake's Resume and sb2nov/resume (see README and LICENSE).
 % Edit the example content below; the style file handles all formatting.
 % Compile with Latexmk (pdfLaTeX) for automatic one-page layout.
+% Sections follow a professional resume order. Move complete section blocks
+% if a target role calls for a different order; remove sections you do not need.
 
 % DOCUMENT SETTINGS
 % A4 is the default. Change a4paper to letterpaper for US applications.
@@ -63,6 +65,7 @@
 
 %-----------EXPERIENCE-----------
 % Each entry: job title, dates, company, location.
+% List the most recent experience first.
 % Copy the complete entry to add another job, including its optional bullet list.
 % Keep entries between the two SubHeadingList commands. Leave unused fields as {}.
 
@@ -93,17 +96,18 @@
 \resumeItem{Include technical skills, tools, or domain expertise relevant to the role.}
 \resumeItemListEnd
 
-\resumeSubHeadingListEnd
-
-% Optional: add a previous role at the same organization inside the
-% experience list (before its closing resumeSubHeadingListEnd).
+% Optional: uncomment directly after the relevant role to show a previous
+% position at the same organization. Move this block as needed.
 % \resumeSubSubheading{Previous Job Title}{MM/YYYY -- MM/YYYY}
 % \resumeItemListStart
 % \resumeItem{Describe the earlier role.}
 % \resumeItemListEnd
 
+\resumeSubHeadingListEnd
+
 %-----------EDUCATION-----------
 % Each entry: degree, dates, institution, location, grades or honours.
+% List the most recent qualification first.
 % The fifth field is optional: use {} to omit it. The bullet list is optional too.
 
 \section{Education}
@@ -136,8 +140,42 @@
 
 \resumeSubHeadingListEnd
 
+%-----------SKILLS-----------
+% Use resumeSkill for a category on its own line, or resumeSkillInline for one line.
+% Add or remove complete categories; text wraps automatically.
+% Prioritize skills relevant to the job description.
+
+\section{Skills}
+
+\resumeSkill{Technical Skills}{
+Skill 1 • Skill 2 • Skill 3 • Skill 4 • Skill 5 • Skill 6}
+
+\resumeSkill{Programming Languages \& Tools}{
+Language 1 • Language 2 • Framework 1 • Framework 2 • Database • Git • Docker • Linux • Cloud Platform • IDE}
+
+\resumeSkill{Professional Skills}{
+Communication • Teamwork • Problem Solving • Leadership • Project Management • Time Management}
+
+\resumeSkillInline{Languages}{
+Language (Native) • Language (Proficiency Level) • Language (Proficiency Level)}
+
+\resumeSkillInline{Certifications}{
+Certification Name • Certification Name (Optional)}
+
+%-----------CERTIFICATIONS (OPTIONAL SEPARATE SECTION)-----------
+% Alternatively, remove the inline Certifications category from Skills
+% and uncomment this block to show the issuer, date and optional details.
+% Prioritize credentials relevant to the position.
+%
+% \section{Certifications}
+% \resumeSubHeadingListStart
+% \resumeAdditionalEntry{Certification Name}{YYYY}{Issuing Organization}{}
+% \resumeAdditionalEntry{Certificate Title}{YYYY}{}{} % Single-line entry.
+% \resumeSubHeadingListEnd
+
 %-----------PROJECTS-----------
 % Each project: name, year, visibility/license, repository, description, technologies.
+% Put the projects most relevant to the target role first.
 % Replace the sample repository URL with your own, or use plain text or {}.
 % Copy a complete project block to add another. Empty description/technology fields are omitted.
 
@@ -169,38 +207,18 @@
 {Open-source tool or library designed to automate workflows, improve productivity, or simplify common development tasks.}
 {Go, Docker, GitHub Actions}
 
-\resumeSubHeadingListEnd
-
-% Optional: for a very short project, use this entry inside the Projects
-% list instead of a six-field resumeProject entry.
+% Optional: uncomment to add a short project, or use this block instead
+% of one of the six-field resumeProject entries above.
 % \resumeProjectHeading{\href{https://example.com}{Project Name}}{YYYY}
 % \resumeItemListStart
 % \resumeItem{Brief project description or achievement.}
 % \resumeItemListEnd
 
-%-----------SKILLS-----------
-% Use resumeSkill for a category on its own line, or resumeSkillInline for one line.
-% Add or remove complete categories; text wraps automatically.
-
-\section{Skills}
-
-\resumeSkill{Technical Skills}{
-Skill 1 • Skill 2 • Skill 3 • Skill 4 • Skill 5 • Skill 6}
-
-\resumeSkill{Programming Languages \& Tools}{
-Language 1 • Language 2 • Framework 1 • Framework 2 • Database • Git • Docker • Linux • Cloud Platform • IDE}
-
-\resumeSkill{Professional Skills}{
-Communication • Teamwork • Problem Solving • Leadership • Project Management • Time Management}
-
-\resumeSkillInline{Languages}{
-Language (Native) • Language (Proficiency Level) • Language (Proficiency Level)}
-
-\resumeSkillInline{Certifications}{
-Certification Name • Certification Name (Optional)}
+\resumeSubHeadingListEnd
 
 %-----------AWARDS & HONORS-----------
 % Each entry: award, date, awarding institution, optional description.
+% Prioritize relevant professional or academic achievements.
 % Use {} for the description if it is not needed. Leaving both the issuer
 % and description empty produces a single-line entry.
 
@@ -227,7 +245,8 @@ Certification Name • Certification Name (Optional)}
 \resumeSubHeadingListEnd
 
 %-----------VOLUNTEERING-----------
-% Use the same entry format as professional experience. The bullet list
+% Use the same entry format as professional experience. List recent roles first.
+% The bullet list
 % is optional: omit the entire list for a simple two-line entry.
 
 \section{Volunteering}
@@ -253,20 +272,12 @@ Certification Name • Certification Name (Optional)}
 % \resumeSkillInline{Certifications}{Certification Name (YYYY)}
 % \resumeSkillInline{Interests}{Research, Open-Source Projects}
 %
-% Move certifications here from Skills if you prefer a single location.
-
-%-----------CERTIFICATIONS (OPTIONAL SEPARATE SECTION)-----------
-% Alternatively, remove the inline Certifications category from Skills
-% and uncomment this block to show the issuer, date and optional details.
-%
-% \section{Certifications}
-% \resumeSubHeadingListStart
-% \resumeAdditionalEntry{Certification Name}{YYYY}{Issuing Organization}{}
-% \resumeAdditionalEntry{Certificate Title}{YYYY}{}{} % Single-line entry.
-% \resumeSubHeadingListEnd
+% If using the Certifications line here, remove the inline category in Skills
+% or the separate Certifications section to avoid duplication.
 
 %-----------PUBLICATIONS-----------
-% Replace the fictional records in references.bib with your own.
+% Include publications when relevant to the role; for research positions,
+% move this section higher. Replace the fictional records in references.bib.
 % * prints every record, newest first. To select entries, use their citation keys
 % separated by commas, e.g. {author2026sample,author2025chapter}.
 % To remove publications, add nobibliography to the package options above.
