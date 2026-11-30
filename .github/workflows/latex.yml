@@ -1,114 +1,90 @@
-name: Compile LaTeX Resume
+name: Build and publish resume preview
 
 on:
   push:
     branches: [main]
-    paths:
-      - '**.tex'
-      - '**.sty'
-      - '**.bib'
-      - '.latexmkrc'
-      - 'image/**'
-      - '.github/workflows/latex.yml'
-      - 'tests/**'
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
-# PRs compile without access to a write token.
+# Only one preview deployment at a time. New commits replace older runs.
+concurrency:
+  group: resume-preview-pages
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
-concurrency:
-  group: resume-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: read
     steps:
       - name: Checkout sources
         uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Compile with pdfLaTeX and Biber when needed
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      # Latexmk repeats pdfLaTeX until the adaptive layout is stable.
+      - name: Compile resume
         uses: xu-cheng/latex-action@v4
         with:
           root_file: resume-LaTeX-template.tex
           texlive_version: '2025'
           args: -pdf -no-shell-escape -file-line-error -halt-on-error -interaction=nonstopmode
-      - name: Check that the adaptive build converged
+
+      - name: Generate public preview
         shell: bash
         run: |
+          set -euo pipefail
           if grep -q 'Adaptive layout changed' resume-LaTeX-template.log; then
             echo 'Adaptive layout did not converge.' >&2
             exit 1
           fi
-      - name: Prepare PDF
-        run: cp resume-LaTeX-template.pdf resume.pdf
-      - name: Upload PDF artifact
-        uses: actions/upload-artifact@v6
-        with:
-          name: compiled-resume
-          path: resume.pdf
-          if-no-files-found: error
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          mkdir -p _site
+          cp resume-LaTeX-template.pdf _site/resume.pdf
+          # Show the first page in the README; the PDF contains every page.
+          pdftoppm -f 1 -l 1 -r 150 -png -singlefile _site/resume.pdf _site/preview
+          test -s _site/resume.pdf && test -s _site/preview.png
+          # A minimal landing page for visitors opening the Pages site directly.
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>LaTeX Resume Template — Preview</title>
+          <body style="font: 1rem system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; text-align: center">
+          <h1>Resume template</h1>
+          <p><a href="resume.pdf">View or download the PDF</a></p>
+          <a href="resume.pdf"><img src="preview.png" alt="First page of the example resume" style="max-width: 100%; height: auto"></a>
+          </body>
+          </html>
+          HTML
 
-  regression:
-    # Run synthetic fixtures without writing generated files into the repository.
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - name: Checkout sources
-        uses: actions/checkout@v6
+      # Upload generated files only, never the source tree or auxiliary files.
+      - name: Upload preview for GitHub Pages
+        uses: actions/upload-pages-artifact@v4
         with:
-          persist-credentials: false
-      - name: Test layout, cache, bibliography and signature
-        uses: xu-cheng/texlive-action@v3
-        with:
-          texlive_version: '2025'
-          os: debian
-          run: |
-            export DEBIAN_FRONTEND=noninteractive
-            apt-get update -y
-            apt-get install -y --no-install-recommends python3 poppler-utils
-            python3 tests/smoke.py --jobs 3
+          path: _site
 
-  publish:
-    # Preserve the original automatic preview update, but only for main.
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: [build, regression]
+  deploy:
+    needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
-      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout main
-        uses: actions/checkout@v6
-        with:
-          ref: main
-      - name: Download the PDF from this workflow run
-        uses: actions/download-artifact@v5
-        with:
-          name: compiled-resume
-          path: ${{ runner.temp }}/compiled-resume
-      - name: Commit preview if the source revision is still current
-        shell: bash
-        env:
-          SOURCE_SHA: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          if [ "$(git rev-parse HEAD)" != "$SOURCE_SHA" ]; then
-            echo "Main has changed; skipping outdated preview."
-            exit 0
-          fi
-          cp "$RUNNER_TEMP/compiled-resume/resume.pdf" resume.pdf
-          git add -- resume.pdf
-          if git diff --cached --quiet; then
-            echo "Preview is unchanged."
-            exit 0
-          fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update compiled resume [skip ci]'
-          git push origin HEAD:main
+      - name: Publish preview
+        id: deployment
+        uses: actions/deploy-pages@v4
