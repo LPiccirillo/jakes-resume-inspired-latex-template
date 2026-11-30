@@ -2,39 +2,113 @@ name: Compile LaTeX Resume
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+    paths:
+      - '**.tex'
+      - '**.sty'
+      - '**.bib'
+      - '.latexmkrc'
+      - 'image/**'
+      - '.github/workflows/latex.yml'
+      - 'tests/**'
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
+# PRs compile without access to a write token.
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: resume-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 15
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
-
-      - name: Compile LaTeX document
+      - name: Checkout sources
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Compile with pdfLaTeX and Biber when needed
         uses: xu-cheng/latex-action@v4
         with:
           root_file: resume-LaTeX-template.tex
-          latexmk_use_xelatex: false
-          args: -pdf -interaction=nonstopmode -shell-escape
-
-      - name: Rename PDF
+          texlive_version: '2025'
+          args: -pdf -no-shell-escape -file-line-error -halt-on-error -interaction=nonstopmode
+      - name: Check that the adaptive build converged
+        shell: bash
+        run: |
+          if grep -q 'Adaptive layout changed' resume-LaTeX-template.log; then
+            echo 'Adaptive layout did not converge.' >&2
+            exit 1
+          fi
+      - name: Prepare PDF
         run: cp resume-LaTeX-template.pdf resume.pdf
-
-      - name: Commit updated PDF
-        uses: stefanzweifel/git-auto-commit-action@v6
-        with:
-          commit_message: "Update compiled resume [skip ci]"
-          file_pattern: resume.pdf
-
       - name: Upload PDF artifact
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: compiled-resume
           path: resume.pdf
+          if-no-files-found: error
+
+  regression:
+    # Run synthetic fixtures without writing generated files into the repository.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test layout, cache, bibliography and signature
+        uses: xu-cheng/texlive-action@v3
+        with:
+          texlive_version: '2025'
+          os: debian
+          run: |
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update -y
+            apt-get install -y --no-install-recommends python3 poppler-utils
+            python3 tests/smoke.py --jobs 3
+
+  publish:
+    # Preserve the original automatic preview update, but only for main.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [build, regression]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Download the PDF from this workflow run
+        uses: actions/download-artifact@v5
+        with:
+          name: compiled-resume
+          path: ${{ runner.temp }}/compiled-resume
+      - name: Commit preview if the source revision is still current
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$(git rev-parse HEAD)" != "$SOURCE_SHA" ]; then
+            echo "Main has changed; skipping outdated preview."
+            exit 0
+          fi
+          cp "$RUNNER_TEMP/compiled-resume/resume.pdf" resume.pdf
+          git add -- resume.pdf
+          if git diff --cached --quiet; then
+            echo "Preview is unchanged."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update compiled resume [skip ci]'
+          git push origin HEAD:main
