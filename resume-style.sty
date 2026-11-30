@@ -520,21 +520,27 @@
 
 % SIGNATURE
 % Usage: \resumeSignature[optional/image.png]{place and date}{name}
-% The handwritten image intentionally overlaps the typed name. Its actual
-% vertical extent is reserved, so it cannot collide with the preceding section
-% or be clipped at the bottom of the page. A missing image prints a warning.
-% Override these parameters in the preamble to match the signature image.
+% The handwritten image is right-aligned with the typed name and placed
+% mostly below its baseline, with only a small intentional overlap.
+% Its actual vertical extent is reserved and participates in automatic layout.
+% Use a tightly cropped image (without transparent or white margins).
+% Override these parameters in the preamble to match your own signature.
+% A missing image prints a warning and leaves the typed signature intact.
 \newlength{\resumeSignatureWidth}
 \newlength{\resumeSignatureHeight}
-\setlength{\resumeSignatureWidth}{4cm}
-\setlength{\resumeSignatureHeight}{1.5cm}
-% A negative offset lowers the image relative to the typed-name baseline.
-\newcommand{\resumeSignatureOffset}{-0.40\height}
+\setlength{\resumeSignatureWidth}{3cm}
+\setlength{\resumeSignatureHeight}{1cm}
+% Position the top of the graphic 1pt above the typed-name baseline.
+% The negative offset is calculated from the actual scaled graphic height,
+% so even tall or wide signatures keep the same small overlap.
+% Use -\height for no overlap, or increase 1pt for a slightly larger overlap.
+\newcommand{\resumeSignatureOffset}{\dimexpr1pt-\height\relax}
 \newcommand{\resumeSignatureTrim}{0 0 0 0}
 \newcommand{\resumeSignatureImage}[1]{%
   \resumeTrackFile{#1}% Detect replacement, removal or later creation of this image.
   \IfFileExists{#1}{%
-    % A zero-width overlay is anchored to the right edge of the typed name.
+    % A zero-width overlay shares the right edge of the typed name.
+    % Do not suppress its depth: the page-fit algorithm must count it.
     % Cap the image at the current cell width to protect the date column.
     \ifdim\resumeSignatureWidth>\linewidth
       \setlength{\resumeSignatureWidth}{\linewidth}%
