@@ -375,7 +375,7 @@
   {\centering
     {\Huge\bfseries #1\par}\vspace{\resumeHeaderSep}%
     \if\relax\detokenize{#2}\relax\else #2\par\vspace{\resumeHeaderSep}\fi
-    {\small #3\par}\vspace{\resumeHeaderSep}%
+    \if\relax\detokenize{#3}\relax\else {\small #3\par}\vspace{\resumeHeaderSep}\fi
   }%
 }
 \newcommand{\resumeContact}[3][]{%
@@ -385,6 +385,34 @@
   \if\relax\detokenize{#2}\relax #3\else\href{#2}{#3}\fi
 }
 \newcommand{\resumeContactSeparator}{\unskip\hspace{0.8em plus 0.3em minus 0.2em}\allowbreak\ignorespaces}
+
+% USER-FACING PERSONAL DETAILS
+% The six fields are name, location, phone, email, LinkedIn and GitHub.
+% The phone number should be in international format without spaces.
+% Print separators only between nonempty contacts, including in ATS mode.
+\newif\ifresumeContactPrinted
+\newcommand{\resumeNextContact}[3]{%
+  \ifresumeContactPrinted\resumeContactSeparator\fi
+  \resumeContact[#1]{#2}{#3}%
+  \resumeContactPrintedtrue
+}
+\newcommand{\resumePersonalInfo}[6]{%
+  \if\relax\detokenize{#3#4#5#6}\relax
+    \resumeHeader{#1}{#2}{}%
+  \else
+  \resumeHeader{#1}{#2}{%
+    \resumeContactPrintedfalse
+    \if\relax\detokenize{#3}\relax\else
+      \resumeNextContact{phone}{tel:#3}{#3}\fi
+    \if\relax\detokenize{#4}\relax\else
+      \resumeNextContact{envelope}{mailto:#4}{\nolinkurl{#4}}\fi
+    \if\relax\detokenize{#5}\relax\else
+      \resumeNextContact{linkedin}{https://linkedin.com/in/#5}{\nolinkurl{linkedin.com/in/#5}}\fi
+    \if\relax\detokenize{#6}\relax\else
+      \resumeNextContact{github}{https://github.com/#6}{\nolinkurl{github.com/#6}}\fi
+  }%
+  \fi
+}
 
 % ENTRY HEADINGS
 % X wraps long left-hand text; the right column also wraps within a fixed share.

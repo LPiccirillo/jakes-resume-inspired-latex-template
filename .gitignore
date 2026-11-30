@@ -37,8 +37,8 @@ Thumbs.db
 *.txss
 *~
 /resume-LaTeX-template.pdf
-# Keep resume.pdf tracked as the public preview.
 
-# Python regression tests (temporary build fixtures stay outside the repository)
-__pycache__/
-*.pyc
+# Generated preview files (published by GitHub Pages, never committed)
+/resume.pdf
+/preview.png
+/_site/

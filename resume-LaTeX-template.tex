@@ -1,87 +1,49 @@
-%--------------------------------------------------------
-% Resume in LaTeX
-% Author: Luigi Piccirillo
-% Based on Jake's Resume and sb2nov/resume; see README and LICENSE.
-% This file contains sample CONTENT. The layout lives in resume-style.sty.
-% Save as UTF-8. Compile with pdfLaTeX via latexmk for automatic convergence.
-%--------------------------------------------------------
+% Resume in LaTeX — Luigi Piccirillo
+% Inspired by Jake's Resume and sb2nov/resume (see README and LICENSE).
+% Edit the example content below; the style file handles all formatting.
+% Compile with Latexmk (pdfLaTeX) for automatic one-page layout.
 
-% DOCUMENT CLASS
-% The automatic layout selects the effective font sizes and spacing.
-% The class size is used by the fixed layouts; in auto mode it is a fallback
-% for the document class, not the final resume font. Change a4paper to
-% letterpaper for US applications. The page margins are set by resume-style.
+% DOCUMENT SETTINGS
+% A4 is the default. Change a4paper to letterpaper for US applications.
+% The font size is chosen automatically; 10pt is the class fallback.
 \documentclass[a4paper,10pt]{extarticle}
+\usepackage[english]{babel} % Change the language if needed.
 
-% LANGUAGE AND STYLE
-% Change english to another installed Babel language if needed.
-\usepackage[english]{babel}
-% Automatic layout (default): latexmk tries up to fourteen profiles, starting
-% with the largest font and testing a tighter variant before reducing it.
-% Intermediate PDF files may be longer than one page; use the final build.
-% Options: noicons removes contact icons; nobibliography disables BibLaTeX;
-% ats uses text-only contacts, linear entry headings and a typed signature.
-% Choose at most one layout: auto, compact, dense or comfortable.
-% The latter three are fixed profiles for users who need manual control.
-% Example: \usepackage[auto,ats,nobibliography]{resume-style}
+% Default: automatic font size, line spacing and section spacing.
+% Optional: [ats] for a linear, text-only layout; [noicons] for no contact icons.
+% Use [nobibliography] if you do not need publications. Combine with commas.
 \usepackage{resume-style}
 
-% Publication database is loaded only when bibliography support is enabled.
-% Biber processes these records automatically when using latexmk. If you
-% rename the database, change this path and register it with \resumeTrackFile.
-% When switching bibliography on/off, clean old auxiliary files before building.
+% Edit references.bib to add your publications. No changes needed here.
 \ifResumeBibliography
   \addbibresource{references.bib}
 \fi
 
-% OPTIONAL CUSTOMIZATION (uncomment only the settings you need)
-% Margins affect all layout modes, including the adaptive search.
-% \geometry{margin=12mm}
-% Fixed layouts only: explicit spacing values override the fixed defaults.
-% \setlength{\resumeSectionBefore}{5pt}
-% \setlength{\resumeParagraphSep}{0pt}
-% All modes: adjust the signature image size/offset, or register extra files.
-% \setlength{\resumeSignatureWidth}{4cm}
-% \renewcommand{\resumeSignatureOffset}{-0.40\height}
-% \resumeTrackFile{custom-data.bib}
-% Standard \input{...} files and signature images are tracked automatically.
-
-%--------------------------------------------------------
-%%%%%%%%%%%%%%%%%% RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%
-%--------------------------------------------------------
-
 \begin{document}
 
 %----------HEADING----------
-
-% Edit the name, location and contact fields below. Remove unused contacts
-% together with their separators. Use \nolinkurl for long visible URLs.
-% \resumeContact[icon]{target}{label}: the icon and target may be omitted
-% (use {} for an empty target). Common icons: phone, envelope, linkedin, github.
-% The name also supplies the PDF author/title metadata. Do not publish actual
-% private contact details in a public template repository.
-\resumeHeader{Full Name}{City, Country}{%
-    \resumeContact[phone]{tel:+000000000000}{+00 000 0000000}\resumeContactSeparator
-    \resumeContact[envelope]{mailto:email@example.com}{\nolinkurl{email@example.com}}\resumeContactSeparator
-    \resumeContact[linkedin]{https://linkedin.com/in/username}{\nolinkurl{linkedin.com/in/username}}\resumeContactSeparator
-    \resumeContact[github]{https://github.com/username}{\nolinkurl{github.com/username}}%
-}
+% Name, location, international phone number, email, LinkedIn and GitHub usernames.
+% Leave any unused field as {}. Contact links and spacing are automatic.
+\resumePersonalInfo
+{Full Name}
+{City, Country}
+{+000000000000}
+{email@example.com}
+{username}
+{username}
 
 %-----------PROFILE-----------
-% Optional introductory paragraph. Delete both the heading and the command
-% to omit this section. Keep the text concise; LaTeX wraps it automatically.
+% Replace the sample paragraph with a short professional summary.
+% To omit it, delete the heading and the paragraph.
 
 \section{Profile}
 
 \resumeProfile{[Current Position] with a background in [Field of Study]. Experienced in [Skill 1], [Skill 2], and [Skill 3], using tools such as [Technology 1] and [Technology 2]. Interested in [Area of Interest] and passionate about applying analytical and technical skills to solve real-world problems. Experience in [Research/Industry Domain] through academic, professional, or personal projects. Motivated to learn, collaborate, and contribute to impactful solutions.}
 
 %-----------EXPERIENCE-----------
-% Each entry takes title, dates, organization and location. Add or remove
-% complete entries inside the outer list. Bullet lists are optional.
-% An entry command creates an \item itself; do not prepend another \item.
-% Use {} for missing date, organization or location fields. If both metadata
-% fields are empty, the second row is omitted. Do not insert manual \vspace
-% between entries: the style already adapts spacing and font sizes.
+% Each entry: job title, dates, company, location.
+% Copy the complete entry to add another job, including its optional bullet list.
+% Keep entries between the two SubHeadingList commands. Leave unused fields as {}.
 
 \section{Professional Experience}
 
@@ -113,9 +75,8 @@
 \resumeSubHeadingListEnd
 
 %-----------EDUCATION-----------
-% The fifth argument contains grades or other details; use {} to omit it.
-% As in experience, keep all entries inside the outer list. A bullet list
-% can be omitted when the degree title and grade are sufficient.
+% Each entry: degree, dates, institution, location, grades or honours.
+% The fifth field is optional: use {} to omit it. The bullet list is optional too.
 
 \section{Education}
 
@@ -148,11 +109,9 @@
 \resumeSubHeadingListEnd
 
 %-----------PROJECTS-----------
-% Arguments: name, dates, metadata, repository label/link, description, technologies.
-% Replace the example URLs with your own project URLs, or use plain text.
-% Arguments 5 and 6 may be empty; no extra blank description line is printed.
-% The style inserts the Technologies label. Translate it in resume-style.sty
-% if you create a non-English version.
+% Each project: name, year, visibility/license, repository, description, technologies.
+% Replace the sample repository URL with your own, or use plain text or {}.
+% Copy a complete project block to add another. Empty description/technology fields are omitted.
 
 \section{Projects}
 
@@ -185,9 +144,8 @@
 \resumeSubHeadingListEnd
 
 %-----------SKILLS-----------
-% Use \resumeSkill for a separate description line or \resumeSkillInline
-% for an inline category. Both wrap automatically. Add or remove complete
-% commands; no additional list environment or manual line break is needed.
+% Use resumeSkill for a category on its own line, or resumeSkillInline for one line.
+% Add or remove complete categories; text wraps automatically.
 
 \section{Skills}
 
@@ -207,24 +165,21 @@ Language (Native) • Language (Proficiency Level) • Language (Proficiency Lev
 Certification Name • Certification Name (Optional)}
 
 %-----------PUBLICATIONS-----------
-% The bibliography is optional. Add nobibliography to the package options
-% to disable this section and remove the need for Biber.
-% Use * to print all entries, or list selected citation keys in braces.
-% Entries are sorted newest first; edit the publication data in references.bib.
-% A selected list is isolated from citations elsewhere in the document.
-% All example records are fictional. Use actual citation keys from your .bib.
+% Replace the fictional records in references.bib with your own.
+% * prints every record, newest first. To select entries, use their citation keys
+% separated by commas, e.g. {author2026sample,author2025chapter}.
+% To remove publications, add nobibliography to the package options above.
 \ifResumeBibliography
 \section{Publications}
 \resumePublications{*}
 \fi
 
 %-----------SIGNATURE-----------
-% Optional: delete or comment out the command below to omit the signature.
-% To overlay a handwritten image on the typed name, use the optional argument:
-% \resumeSignature[image/handwritten_signature.png]{City, Country, DD/MM/YYYY}{Full Name}
-% Adjust \resumeSignatureWidth, \resumeSignatureHeight or
-% \resumeSignatureOffset in the preamble if needed.
-% Never commit your personal signature or private contact details to a public template.
-\resumeSignature{City, Country, DD/MM/YYYY}{Full Name}
+% Replace the sample image with your own if required. The image intentionally
+% overlaps the typed name. Remove [image/handwritten_signature.png] for a typed
+% signature only, or remove the entire command to omit the signature.
+% Do not publish a private handwritten signature in a public repository.
+\resumeSignature[image/handwritten_signature.png]
+{City, Country, DD/MM/YYYY}{Full Name}
 
 \end{document}
