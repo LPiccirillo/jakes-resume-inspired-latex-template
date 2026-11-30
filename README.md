@@ -9,7 +9,7 @@ A clean, single-column resume inspired by Jake's Resume, with automatic font siz
 [![Build Status](https://github.com/LPiccirillo/jakes-resume-inspired-latex-template/actions/workflows/latex.yml/badge.svg)](https://github.com/LPiccirillo/jakes-resume-inspired-latex-template/actions/workflows/latex.yml)
 
 <a href="https://lpiccirillo.github.io/jakes-resume-inspired-latex-template/resume.pdf">
-  <img src="https://lpiccirillo.github.io/jakes-resume-inspired-latex-template/preview.png" alt="Example resume — click to open the PDF" width="540">
+  <img src="https://lpiccirillo.github.io/jakes-resume-inspired-latex-template/preview.png?v=2" alt="Example resume — click to open the PDF" width="540">
 </a>
 
 *The preview and PDF are automatically updated after each successful build. Repository maintainers can also rebuild them manually by clicking **Update PDF** and selecting **Run workflow**.*
