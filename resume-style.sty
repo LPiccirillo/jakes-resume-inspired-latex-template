@@ -455,6 +455,20 @@
   \item\resumeEntryTable{#1}{#2}{#3}{#4}%
   \if\relax\detokenize{#5}\relax\else {\small\itshape #5\par}\nobreak\fi
 }
+% ADDITIONAL ENTRIES: AWARDS, MEMBERSHIPS, CERTIFICATIONS
+% Four fields: title, dates, secondary line (issuer, role or organization),
+% and an optional short description. Leave the last two fields empty for a
+% single-line entry, or omit only the description for a two-line entry.
+% Use inside a resumeSubHeadingList, just like experience and education.
+% Reuse the standard entry layout so ATS mode, wrapping, font sizes and
+% vertical spacing remain consistent with the rest of the resume.
+\newcommand{\resumeAdditionalEntry}[4]{%
+  \item\resumeEntryTable{#1}{#2}{#3}{}%
+  \if\relax\detokenize{#4}\relax\else
+    {\small\resumeDetail{#4}}%
+  \fi
+}
+
 % Legacy single-row headings, retained for compatibility.
 \newcommand{\resumeSubSubheading}[2]{%
   \item\ifResumeLinear \textit{\small #1\if\relax\detokenize{#2}\relax\else\space--\space#2\fi}\par\nobreak\else

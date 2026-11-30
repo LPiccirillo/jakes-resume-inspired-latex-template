@@ -35,6 +35,33 @@ A clean, single-column resume inspired by Jake's Resume, with automatic font siz
 
 Your compiled resume is `resume-LaTeX-template.pdf`. Latexmk runs LaTeX and Biber as needed; a single pdfLaTeX pass may not finish the automatic layout. On Windows, Latexmk may require Perl.
 
+### Required LaTeX packages
+
+Overleaf and a full TeX Live installation normally include everything you need. If you use a minimal installation such as TinyTeX, install any missing packages before compiling.
+
+| Needed for | TeX Live / TinyTeX package names |
+| --- | --- |
+| Core layout, fonts and English text | `extsizes`, `iftex`, `lm`, `babel`, `babel-english`, `geometry`, `titlesec`, `enumitem`, `tools`, `graphics`, `hyperref` |
+| Automatic compilation | `latexmk` |
+| Contact icons (optional) | `fontawesome5` |
+| APA publications (optional) | `csquotes`, `biblatex`, `biblatex-apa`, `biber` |
+
+A recent pdfLaTeX installation already provides the LaTeX core (including `fontenc`) and `glyphtounicode.tex`. Package managers install the remaining dependencies automatically. The `lm`, `tools` and `graphics` packages provide `lmodern`, `tabularx` and `graphicx`, respectively.
+
+**TinyTeX / RStudio:** run the following in the R console to install everything used by the full example (skip the optional lines if you do not use those features):
+
+```r
+# Only needed if the R package is not already installed:
+# install.packages("tinytex")
+tinytex::tlmgr_install(c("extsizes", "iftex", "lm", "babel", "babel-english",
+                        "geometry", "titlesec", "enumitem", "tools",
+                        "graphics", "hyperref", "latexmk"))
+tinytex::tlmgr_install("fontawesome5") # Contact icons
+tinytex::tlmgr_install(c("csquotes", "biblatex", "biblatex-apa", "biber")) # Publications
+```
+
+**TeX Live:** install missing packages with `tlmgr install` followed by the corresponding package names above. **MiKTeX:** enable automatic installation of missing packages in MiKTeX Console; its package names may differ. Use Latexmk with pdfLaTeX to compile, and make sure Biber is available if publications are enabled. On Windows, Latexmk may also require Perl.
+
 ## Make it yours
 
 Edit **`resume-LaTeX-template.tex`**. The example includes a profile, professional experience, education, projects, skills, publications and a signature. Keep the sections you need; you may rename, reorder or remove any of them.

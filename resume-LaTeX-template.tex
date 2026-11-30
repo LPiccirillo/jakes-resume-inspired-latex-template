@@ -13,6 +13,18 @@
 % Optional: [ats] for a linear, text-only layout; [noicons] for no contact icons.
 % Use [nobibliography] if you do not need publications. Combine with commas.
 \usepackage{resume-style}
+% To use a fixed layout instead, replace the line above with one of these:
+% \usepackage[comfortable]{resume-style} % More generous spacing.
+% \usepackage[compact]{resume-style}     % Fixed compact spacing.
+% \usepackage[dense]{resume-style}       % Fixed tight spacing.
+% Fixed layouts use the document class font size; auto is recommended.
+% Options can be combined: \usepackage[ats,nobibliography]{resume-style}
+%
+% Optional signature adjustments (uncomment only the settings you need):
+% \setlength{\resumeSignatureWidth}{3cm}
+% \setlength{\resumeSignatureHeight}{1cm}
+% \renewcommand{\resumeSignatureOffset}{-\height} % No overlap.
+% \renewcommand{\resumeSignatureTrim}{0 0 0 0} % Left, bottom, right, top.
 
 % Edit references.bib to add your publications. No changes needed here.
 \ifResumeBibliography
@@ -31,6 +43,15 @@
 {email@example.com}
 {username}
 {username}
+
+% Optional custom header: replace resumePersonalInfo with this example if
+% you need extra links (e.g. portfolio, ORCID or a personal website).
+% \resumeHeader{Full Name}{City, Country}{%
+%   \resumeContact[envelope]{mailto:email@example.com}{email@example.com}%
+%   \resumeContactSeparator
+%   \resumeContact[globe]{https://example.com}{Portfolio}%
+% }
+% An empty icon [] gives text only; an empty URL {} gives unlinked text.
 
 %-----------PROFILE-----------
 % Replace the sample paragraph with a short professional summary.
@@ -73,6 +94,13 @@
 \resumeItemListEnd
 
 \resumeSubHeadingListEnd
+
+% Optional: add a previous role at the same organization inside the
+% experience list (before its closing resumeSubHeadingListEnd).
+% \resumeSubSubheading{Previous Job Title}{MM/YYYY -- MM/YYYY}
+% \resumeItemListStart
+% \resumeItem{Describe the earlier role.}
+% \resumeItemListEnd
 
 %-----------EDUCATION-----------
 % Each entry: degree, dates, institution, location, grades or honours.
@@ -143,6 +171,13 @@
 
 \resumeSubHeadingListEnd
 
+% Optional: for a very short project, use this entry inside the Projects
+% list instead of a six-field resumeProject entry.
+% \resumeProjectHeading{\href{https://example.com}{Project Name}}{YYYY}
+% \resumeItemListStart
+% \resumeItem{Brief project description or achievement.}
+% \resumeItemListEnd
+
 %-----------SKILLS-----------
 % Use resumeSkill for a category on its own line, or resumeSkillInline for one line.
 % Add or remove complete categories; text wraps automatically.
@@ -164,6 +199,72 @@ Language (Native) • Language (Proficiency Level) • Language (Proficiency Lev
 \resumeSkillInline{Certifications}{
 Certification Name • Certification Name (Optional)}
 
+%-----------AWARDS & HONORS-----------
+% Each entry: award, date, awarding institution, optional description.
+% Use {} for the description if it is not needed. Leaving both the issuer
+% and description empty produces a single-line entry.
+
+\section{Awards \& Honors}
+
+\resumeSubHeadingListStart
+\resumeAdditionalEntry
+{Academic Excellence Award}{YYYY}
+{University / Awarding Institution}
+{} % Optional: briefly explain the award or its selection criteria.
+\resumeSubHeadingListEnd
+
+%-----------MEMBERSHIPS & AFFILIATIONS-----------
+% Use the organization as the title and the membership type or position
+% as the secondary line. Add a description only if the role warrants it.
+
+\section{Memberships \& Affiliations}
+
+\resumeSubHeadingListStart
+\resumeAdditionalEntry
+{Professional / Scientific Association}{YYYY -- Present}
+{Student Member / Member}
+{}
+\resumeSubHeadingListEnd
+
+%-----------VOLUNTEERING-----------
+% Use the same entry format as professional experience. The bullet list
+% is optional: omit the entire list for a simple two-line entry.
+
+\section{Volunteering}
+
+\resumeSubHeadingListStart
+\resumeSubheading
+{Volunteer Role}{MM/YYYY -- Present}
+{Non-Profit Organization}{City, Country}
+\resumeItemListStart
+\resumeItem{Describe your contribution to a community initiative.}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%-----------ADDITIONAL INFORMATION (COMPACT ALTERNATIVE)-----------
+% For a shorter resume, remove the three extended sections above and
+% uncomment this block. Do not include both versions of the same content.
+% These inline categories wrap automatically and use the adaptive spacing.
+%
+% \section{Additional Information}
+% \resumeSkillInline{Awards \& Honors}{Academic Excellence Award (YYYY)}
+% \resumeSkillInline{Memberships}{Professional Association (YYYY -- Present)}
+% \resumeSkillInline{Volunteering}{Volunteer Role, Organization (YYYY)}
+% \resumeSkillInline{Certifications}{Certification Name (YYYY)}
+% \resumeSkillInline{Interests}{Research, Open-Source Projects}
+%
+% Move certifications here from Skills if you prefer a single location.
+
+%-----------CERTIFICATIONS (OPTIONAL SEPARATE SECTION)-----------
+% Alternatively, remove the inline Certifications category from Skills
+% and uncomment this block to show the issuer, date and optional details.
+%
+% \section{Certifications}
+% \resumeSubHeadingListStart
+% \resumeAdditionalEntry{Certification Name}{YYYY}{Issuing Organization}{}
+% \resumeAdditionalEntry{Certificate Title}{YYYY}{}{} % Single-line entry.
+% \resumeSubHeadingListEnd
+
 %-----------PUBLICATIONS-----------
 % Replace the fictional records in references.bib with your own.
 % * prints every record, newest first. To select entries, use their citation keys
@@ -172,6 +273,14 @@ Certification Name • Certification Name (Optional)}
 \ifResumeBibliography
 \section{Publications}
 \resumePublications{*}
+% Alternative: replace the line above with a selected list of citation keys.
+% \resumePublications{author2026sample,author2025chapter}
+%
+% To control the order manually, replace the automatic command with:
+% \resumeItemListStart
+% \resumePublication{author2025chapter}
+% \resumePublication{author2026sample}
+% \resumeItemListEnd
 \fi
 
 %-----------SIGNATURE-----------
@@ -181,5 +290,8 @@ Certification Name • Certification Name (Optional)}
 % Do not publish a private handwritten signature in a public repository.
 \resumeSignature[image/handwritten_signature.png]
 {City, Country, DD/MM/YYYY}{Full Name}
+
+% Alternative: typed signature only (replace the image version above).
+% \resumeSignature{City, Country, DD/MM/YYYY}{Full Name}
 
 \end{document}
